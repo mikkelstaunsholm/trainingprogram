@@ -1,0 +1,77 @@
+<workout_file>
+  <author>Hellsingor race plan</author>
+  <name>W14 Tue Hellsingør Finish x4</name>
+  <description>Four finishes with the kicker at 150 %. The last one should be the best one. Total 95 min.</description>
+  <sportType>bike</sportType>
+  <tags/>
+  <workout>
+    <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.75"/>
+    <IntervalsT Repeat="3" OnDuration="60" OffDuration="60" OnPower="1.00" OffPower="0.55">
+      <textevent timeoffset="0" message="Primers: fast legs | cadence 100-110"/>
+    </IntervalsT>
+    <SteadyState Duration="180" Power="0.55">
+      <textevent timeoffset="0" message="Easy spin before main set | cadence 85-95"/>
+    </SteadyState>
+    <SteadyState Duration="480" Power="0.90">
+      <textevent timeoffset="0" message="Set 1/4 Sweet spot: imagine sitting in the group before the kicker | cadence 85-95"/>
+    </SteadyState>
+    <SteadyState Duration="60" Power="1.50">
+      <textevent timeoffset="0" message="Set 1/4 KICKER (like km 36.6-37.1): seated for 30 s, then out of the saddle | cadence 85-100"/>
+    </SteadyState>
+    <SteadyState Duration="105" Power="1.10">
+      <textevent timeoffset="0" message="Set 1/4 Over the top: hold the wheel on the flat run to the line | cadence 90-100"/>
+    </SteadyState>
+    <FreeRide Duration="15" FlatRoad="1">
+      <textevent timeoffset="0" message="SPRINT! All-out (ERG is off for this segment)"/>
+    </FreeRide>
+    <SteadyState Duration="360" Power="0.50">
+      <textevent timeoffset="0" message="Set 1/4 Easy spin, recover fully | cadence 85-95"/>
+    </SteadyState>
+    <SteadyState Duration="480" Power="0.90">
+      <textevent timeoffset="0" message="Set 2/4 Sweet spot: imagine sitting in the group before the kicker | cadence 85-95"/>
+    </SteadyState>
+    <SteadyState Duration="60" Power="1.50">
+      <textevent timeoffset="0" message="Set 2/4 KICKER (like km 36.6-37.1): seated for 30 s, then out of the saddle | cadence 85-100"/>
+    </SteadyState>
+    <SteadyState Duration="105" Power="1.10">
+      <textevent timeoffset="0" message="Set 2/4 Over the top: hold the wheel on the flat run to the line | cadence 90-100"/>
+    </SteadyState>
+    <FreeRide Duration="15" FlatRoad="1">
+      <textevent timeoffset="0" message="SPRINT! All-out (ERG is off for this segment)"/>
+    </FreeRide>
+    <SteadyState Duration="360" Power="0.50">
+      <textevent timeoffset="0" message="Set 2/4 Easy spin, recover fully | cadence 85-95"/>
+    </SteadyState>
+    <SteadyState Duration="480" Power="0.90">
+      <textevent timeoffset="0" message="Set 3/4 Sweet spot: imagine sitting in the group before the kicker | cadence 85-95"/>
+    </SteadyState>
+    <SteadyState Duration="60" Power="1.50">
+      <textevent timeoffset="0" message="Set 3/4 KICKER (like km 36.6-37.1): seated for 30 s, then out of the saddle | cadence 85-100"/>
+    </SteadyState>
+    <SteadyState Duration="105" Power="1.10">
+      <textevent timeoffset="0" message="Set 3/4 Over the top: hold the wheel on the flat run to the line | cadence 90-100"/>
+    </SteadyState>
+    <FreeRide Duration="15" FlatRoad="1">
+      <textevent timeoffset="0" message="SPRINT! All-out (ERG is off for this segment)"/>
+    </FreeRide>
+    <SteadyState Duration="360" Power="0.50">
+      <textevent timeoffset="0" message="Set 3/4 Easy spin, recover fully | cadence 85-95"/>
+    </SteadyState>
+    <SteadyState Duration="480" Power="0.90">
+      <textevent timeoffset="0" message="Set 4/4 Sweet spot: imagine sitting in the group before the kicker | cadence 85-95"/>
+    </SteadyState>
+    <SteadyState Duration="60" Power="1.50">
+      <textevent timeoffset="0" message="Set 4/4 KICKER (like km 36.6-37.1): seated for 30 s, then out of the saddle | cadence 85-100"/>
+    </SteadyState>
+    <SteadyState Duration="105" Power="1.10">
+      <textevent timeoffset="0" message="Set 4/4 Over the top: hold the wheel on the flat run to the line | cadence 90-100"/>
+    </SteadyState>
+    <FreeRide Duration="15" FlatRoad="1">
+      <textevent timeoffset="0" message="SPRINT! All-out (ERG is off for this segment)"/>
+    </FreeRide>
+    <SteadyState Duration="360" Power="0.50">
+      <textevent timeoffset="0" message="Set 4/4 Easy spin, recover fully | cadence 85-95"/>
+    </SteadyState>
+    <Cooldown Duration="480" PowerLow="0.60" PowerHigh="0.40"/>
+  </workout>
+</workout_file>

@@ -1,0 +1,35 @@
+<workout_file>
+  <author>Hellsingor race plan</author>
+  <name>W02 Thu Over-Unders 3x9</name>
+  <description>Teaches you to recover just below threshold after going over it. The "under" must feel harder than you expect. Total 70 min.</description>
+  <sportType>bike</sportType>
+  <tags/>
+  <workout>
+    <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.75"/>
+    <IntervalsT Repeat="3" OnDuration="60" OffDuration="60" OnPower="1.00" OffPower="0.55">
+      <textevent timeoffset="0" message="Primers: fast legs | cadence 100-110"/>
+    </IntervalsT>
+    <SteadyState Duration="180" Power="0.55">
+      <textevent timeoffset="0" message="Easy spin before main set | cadence 85-95"/>
+    </SteadyState>
+    <IntervalsT Repeat="3" OnDuration="120" OffDuration="60" OnPower="0.95" OffPower="1.05">
+      <textevent timeoffset="0" message="Set 1/3 Under 2 min / over 1 min | cadence 90-95"/>
+    </IntervalsT>
+    <SteadyState Duration="300" Power="0.55">
+      <textevent timeoffset="0" message="Set 1/3 Easy spin | cadence 85-95"/>
+    </SteadyState>
+    <IntervalsT Repeat="3" OnDuration="120" OffDuration="60" OnPower="0.95" OffPower="1.05">
+      <textevent timeoffset="0" message="Set 2/3 Under 2 min / over 1 min | cadence 90-95"/>
+    </IntervalsT>
+    <SteadyState Duration="300" Power="0.55">
+      <textevent timeoffset="0" message="Set 2/3 Easy spin | cadence 85-95"/>
+    </SteadyState>
+    <IntervalsT Repeat="3" OnDuration="120" OffDuration="60" OnPower="0.95" OffPower="1.05">
+      <textevent timeoffset="0" message="Set 3/3 Under 2 min / over 1 min | cadence 90-95"/>
+    </IntervalsT>
+    <SteadyState Duration="300" Power="0.55">
+      <textevent timeoffset="0" message="Set 3/3 Easy spin | cadence 85-95"/>
+    </SteadyState>
+    <Cooldown Duration="540" PowerLow="0.60" PowerHigh="0.40"/>
+  </workout>
+</workout_file>

@@ -1,0 +1,23 @@
+<workout_file>
+  <author>Hellsingor race plan</author>
+  <name>W10 Tue VO2max 5x4</name>
+  <description>20 min of VO2max work. Raises the ceiling above your threshold. Total 75 min.</description>
+  <sportType>bike</sportType>
+  <tags/>
+  <workout>
+    <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.75"/>
+    <IntervalsT Repeat="3" OnDuration="60" OffDuration="60" OnPower="1.00" OffPower="0.55">
+      <textevent timeoffset="0" message="Primers: fast legs | cadence 100-110"/>
+    </IntervalsT>
+    <SteadyState Duration="180" Power="0.55">
+      <textevent timeoffset="0" message="Easy spin before main set | cadence 85-95"/>
+    </SteadyState>
+    <IntervalsT Repeat="5" OnDuration="240" OffDuration="240" OnPower="1.13" OffPower="0.50">
+      <textevent timeoffset="0" message="VO2max / easy spin | cadence 95-105"/>
+    </IntervalsT>
+    <SteadyState Duration="600" Power="0.88">
+      <textevent timeoffset="0" message="Sweet spot on tired legs | cadence 85-95"/>
+    </SteadyState>
+    <Cooldown Duration="360" PowerLow="0.60" PowerHigh="0.40"/>
+  </workout>
+</workout_file>

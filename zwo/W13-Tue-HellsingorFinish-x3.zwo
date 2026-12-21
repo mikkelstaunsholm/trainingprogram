@@ -1,0 +1,62 @@
+<workout_file>
+  <author>Hellsingor race plan</author>
+  <name>W13 Tue Hellsingør Finish x3</name>
+  <description>Copies the end of each lap: fast run-in, 1 min kicker at 145 %, 1:45 at 110 % to the line, 15 s sprint. Total 85 min.</description>
+  <sportType>bike</sportType>
+  <tags/>
+  <workout>
+    <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.75"/>
+    <IntervalsT Repeat="3" OnDuration="60" OffDuration="60" OnPower="1.00" OffPower="0.55">
+      <textevent timeoffset="0" message="Primers: fast legs | cadence 100-110"/>
+    </IntervalsT>
+    <SteadyState Duration="180" Power="0.55">
+      <textevent timeoffset="0" message="Easy spin before main set | cadence 85-95"/>
+    </SteadyState>
+    <SteadyState Duration="600" Power="0.90">
+      <textevent timeoffset="0" message="Set 1/3 Sweet spot: imagine sitting in the group before the kicker | cadence 85-95"/>
+    </SteadyState>
+    <SteadyState Duration="60" Power="1.45">
+      <textevent timeoffset="0" message="Set 1/3 KICKER (like km 36.6-37.1): seated for 30 s, then out of the saddle | cadence 85-100"/>
+    </SteadyState>
+    <SteadyState Duration="105" Power="1.10">
+      <textevent timeoffset="0" message="Set 1/3 Over the top: hold the wheel on the flat run to the line | cadence 90-100"/>
+    </SteadyState>
+    <FreeRide Duration="15" FlatRoad="1">
+      <textevent timeoffset="0" message="SPRINT! All-out (ERG is off for this segment)"/>
+    </FreeRide>
+    <SteadyState Duration="360" Power="0.50">
+      <textevent timeoffset="0" message="Set 1/3 Easy spin, recover fully | cadence 85-95"/>
+    </SteadyState>
+    <SteadyState Duration="600" Power="0.90">
+      <textevent timeoffset="0" message="Set 2/3 Sweet spot: imagine sitting in the group before the kicker | cadence 85-95"/>
+    </SteadyState>
+    <SteadyState Duration="60" Power="1.45">
+      <textevent timeoffset="0" message="Set 2/3 KICKER (like km 36.6-37.1): seated for 30 s, then out of the saddle | cadence 85-100"/>
+    </SteadyState>
+    <SteadyState Duration="105" Power="1.10">
+      <textevent timeoffset="0" message="Set 2/3 Over the top: hold the wheel on the flat run to the line | cadence 90-100"/>
+    </SteadyState>
+    <FreeRide Duration="15" FlatRoad="1">
+      <textevent timeoffset="0" message="SPRINT! All-out (ERG is off for this segment)"/>
+    </FreeRide>
+    <SteadyState Duration="360" Power="0.50">
+      <textevent timeoffset="0" message="Set 2/3 Easy spin, recover fully | cadence 85-95"/>
+    </SteadyState>
+    <SteadyState Duration="600" Power="0.90">
+      <textevent timeoffset="0" message="Set 3/3 Sweet spot: imagine sitting in the group before the kicker | cadence 85-95"/>
+    </SteadyState>
+    <SteadyState Duration="60" Power="1.45">
+      <textevent timeoffset="0" message="Set 3/3 KICKER (like km 36.6-37.1): seated for 30 s, then out of the saddle | cadence 85-100"/>
+    </SteadyState>
+    <SteadyState Duration="105" Power="1.10">
+      <textevent timeoffset="0" message="Set 3/3 Over the top: hold the wheel on the flat run to the line | cadence 90-100"/>
+    </SteadyState>
+    <FreeRide Duration="15" FlatRoad="1">
+      <textevent timeoffset="0" message="SPRINT! All-out (ERG is off for this segment)"/>
+    </FreeRide>
+    <SteadyState Duration="360" Power="0.50">
+      <textevent timeoffset="0" message="Set 3/3 Easy spin, recover fully | cadence 85-95"/>
+    </SteadyState>
+    <Cooldown Duration="540" PowerLow="0.60" PowerHigh="0.40"/>
+  </workout>
+</workout_file>

@@ -1,0 +1,20 @@
+<workout_file>
+  <author>Hellsingor race plan</author>
+  <name>W11 Tue VO2max 6x4</name>
+  <description>Peak VO2max session: 24 min of work. If power drops more than 5 % below target, stop the set. Total 75 min.</description>
+  <sportType>bike</sportType>
+  <tags/>
+  <workout>
+    <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.75"/>
+    <IntervalsT Repeat="3" OnDuration="60" OffDuration="60" OnPower="1.00" OffPower="0.55">
+      <textevent timeoffset="0" message="Primers: fast legs | cadence 100-110"/>
+    </IntervalsT>
+    <SteadyState Duration="180" Power="0.55">
+      <textevent timeoffset="0" message="Easy spin before main set | cadence 85-95"/>
+    </SteadyState>
+    <IntervalsT Repeat="6" OnDuration="240" OffDuration="240" OnPower="1.14" OffPower="0.50">
+      <textevent timeoffset="0" message="VO2max / easy spin | cadence 95-105"/>
+    </IntervalsT>
+    <Cooldown Duration="480" PowerLow="0.60" PowerHigh="0.40"/>
+  </workout>
+</workout_file>

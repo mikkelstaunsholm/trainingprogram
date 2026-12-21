@@ -1,0 +1,20 @@
+<workout_file>
+  <author>Hellsingor race plan</author>
+  <name>W08 Thu Openers 4x1</name>
+  <description>Wakes up the legs before Saturday's FTP test. Total 40 min.</description>
+  <sportType>bike</sportType>
+  <tags/>
+  <workout>
+    <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.75"/>
+    <SteadyState Duration="120" Power="0.60">
+      <textevent timeoffset="0" message="Easy spin before main set | cadence 85-95"/>
+    </SteadyState>
+    <IntervalsT Repeat="4" OnDuration="60" OffDuration="180" OnPower="1.10" OffPower="0.55">
+      <textevent timeoffset="0" message="Opener / easy spin | cadence 95-105"/>
+    </IntervalsT>
+    <SteadyState Duration="300" Power="0.65">
+      <textevent timeoffset="0" message="Endurance | cadence 85-95"/>
+    </SteadyState>
+    <Cooldown Duration="420" PowerLow="0.60" PowerHigh="0.40"/>
+  </workout>
+</workout_file>

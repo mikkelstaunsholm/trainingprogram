@@ -1,0 +1,44 @@
+<workout_file>
+  <author>Hellsingor race plan</author>
+  <name>W07 Thu Sweet Spot 3x12 + Sprints</name>
+  <description>Sweet spot, then 4 maximal sprints on tired legs to build the finishing kick. Total 85 min.</description>
+  <sportType>bike</sportType>
+  <tags/>
+  <workout>
+    <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.75"/>
+    <IntervalsT Repeat="3" OnDuration="60" OffDuration="60" OnPower="1.00" OffPower="0.55">
+      <textevent timeoffset="0" message="Primers: fast legs | cadence 100-110"/>
+    </IntervalsT>
+    <SteadyState Duration="180" Power="0.55">
+      <textevent timeoffset="0" message="Easy spin before main set | cadence 85-95"/>
+    </SteadyState>
+    <IntervalsT Repeat="3" OnDuration="720" OffDuration="240" OnPower="0.92" OffPower="0.55">
+      <textevent timeoffset="0" message="Sweet spot / easy spin | cadence 85-95"/>
+    </IntervalsT>
+    <FreeRide Duration="15" FlatRoad="1">
+      <textevent timeoffset="0" message="SPRINT! All-out (ERG is off for this segment)"/>
+    </FreeRide>
+    <SteadyState Duration="165" Power="0.50">
+      <textevent timeoffset="0" message="Easy spin, recover fully"/>
+    </SteadyState>
+    <FreeRide Duration="15" FlatRoad="1">
+      <textevent timeoffset="0" message="SPRINT! All-out (ERG is off for this segment)"/>
+    </FreeRide>
+    <SteadyState Duration="165" Power="0.50">
+      <textevent timeoffset="0" message="Easy spin, recover fully"/>
+    </SteadyState>
+    <FreeRide Duration="15" FlatRoad="1">
+      <textevent timeoffset="0" message="SPRINT! All-out (ERG is off for this segment)"/>
+    </FreeRide>
+    <SteadyState Duration="165" Power="0.50">
+      <textevent timeoffset="0" message="Easy spin, recover fully"/>
+    </SteadyState>
+    <FreeRide Duration="15" FlatRoad="1">
+      <textevent timeoffset="0" message="SPRINT! All-out (ERG is off for this segment)"/>
+    </FreeRide>
+    <SteadyState Duration="165" Power="0.50">
+      <textevent timeoffset="0" message="Easy spin, recover fully"/>
+    </SteadyState>
+    <Cooldown Duration="360" PowerLow="0.60" PowerHigh="0.40"/>
+  </workout>
+</workout_file>

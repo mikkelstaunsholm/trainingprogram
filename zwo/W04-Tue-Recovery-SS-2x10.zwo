@@ -1,0 +1,17 @@
+<workout_file>
+  <author>Hellsingor race plan</author>
+  <name>W04 Tue Recovery week: Sweet Spot 2x10</name>
+  <description>Recovery week: less volume, same quality. Should feel easy compared with last week. Total 45 min.</description>
+  <sportType>bike</sportType>
+  <tags/>
+  <workout>
+    <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.75"/>
+    <SteadyState Duration="120" Power="0.60">
+      <textevent timeoffset="0" message="Easy spin before main set | cadence 85-95"/>
+    </SteadyState>
+    <IntervalsT Repeat="2" OnDuration="600" OffDuration="240" OnPower="0.90" OffPower="0.55">
+      <textevent timeoffset="0" message="Sweet spot / easy spin | cadence 85-95"/>
+    </IntervalsT>
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40"/>
+  </workout>
+</workout_file>

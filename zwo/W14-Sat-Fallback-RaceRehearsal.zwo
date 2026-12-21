@@ -1,0 +1,56 @@
+<workout_file>
+  <author>Hellsingor race plan</author>
+  <name>W14 Sat Race Rehearsal (Zwift fallback)</name>
+  <description>Race Rehearsal (Zwift fallback) Total 120 min.</description>
+  <sportType>bike</sportType>
+  <tags/>
+  <workout>
+    <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.75"/>
+    <SteadyState Duration="120" Power="0.60">
+      <textevent timeoffset="0" message="Easy spin before main set | cadence 85-95"/>
+    </SteadyState>
+    <SteadyState Duration="480" Power="0.70">
+      <textevent timeoffset="0" message="Endurance | cadence 85-95"/>
+    </SteadyState>
+    <SteadyState Duration="1200" Power="0.85">
+      <textevent timeoffset="0" message="Lap 1: steady in the group | cadence 85-95"/>
+    </SteadyState>
+    <IntervalsT Repeat="10" OnDuration="30" OffDuration="90" OnPower="1.35" OffPower="0.82">
+      <textevent timeoffset="0" message="Surge / settle | cadence 90-100"/>
+    </IntervalsT>
+    <SteadyState Duration="600" Power="0.88">
+      <textevent timeoffset="0" message="Sweet spot run-in | cadence 85-95"/>
+    </SteadyState>
+    <SteadyState Duration="60" Power="1.40">
+      <textevent timeoffset="0" message="KICKER (like km 36.6-37.1): seated for 30 s, then out of the saddle | cadence 85-100"/>
+    </SteadyState>
+    <SteadyState Duration="105" Power="1.10">
+      <textevent timeoffset="0" message="Over the top: hold the wheel on the flat run to the line | cadence 90-100"/>
+    </SteadyState>
+    <FreeRide Duration="15" FlatRoad="1">
+      <textevent timeoffset="0" message="SPRINT! All-out (ERG is off for this segment)"/>
+    </FreeRide>
+    <SteadyState Duration="300" Power="0.50">
+      <textevent timeoffset="0" message="Easy spin | cadence 85-95"/>
+    </SteadyState>
+    <SteadyState Duration="900" Power="0.85">
+      <textevent timeoffset="0" message="Lap 2: steady in the group | cadence 85-95"/>
+    </SteadyState>
+    <IntervalsT Repeat="6" OnDuration="30" OffDuration="90" OnPower="1.35" OffPower="0.82">
+      <textevent timeoffset="0" message="Surge / settle | cadence 90-100"/>
+    </IntervalsT>
+    <SteadyState Duration="300" Power="0.90">
+      <textevent timeoffset="0" message="Sweet spot run-in | cadence 85-95"/>
+    </SteadyState>
+    <SteadyState Duration="60" Power="1.50">
+      <textevent timeoffset="0" message="KICKER (like km 36.6-37.1): seated for 30 s, then out of the saddle | cadence 85-100"/>
+    </SteadyState>
+    <SteadyState Duration="105" Power="1.10">
+      <textevent timeoffset="0" message="Over the top: hold the wheel on the flat run to the line | cadence 90-100"/>
+    </SteadyState>
+    <FreeRide Duration="15" FlatRoad="1">
+      <textevent timeoffset="0" message="SPRINT! All-out (ERG is off for this segment)"/>
+    </FreeRide>
+    <Cooldown Duration="420" PowerLow="0.60" PowerHigh="0.40"/>
+  </workout>
+</workout_file>

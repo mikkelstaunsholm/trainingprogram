@@ -1,0 +1,17 @@
+<workout_file>
+  <author>Hellsingor race plan</author>
+  <name>W01 Thu Tempo 2x20</name>
+  <description>Aerobic muscular endurance. RPE 5-6, steady breathing. Total 70 min.</description>
+  <sportType>bike</sportType>
+  <tags/>
+  <workout>
+    <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.75"/>
+    <SteadyState Duration="120" Power="0.60">
+      <textevent timeoffset="0" message="Easy spin before main set | cadence 85-95"/>
+    </SteadyState>
+    <IntervalsT Repeat="2" OnDuration="1200" OffDuration="300" OnPower="0.83" OffPower="0.55">
+      <textevent timeoffset="0" message="Tempo / easy spin | cadence 85-95"/>
+    </IntervalsT>
+    <Cooldown Duration="480" PowerLow="0.60" PowerHigh="0.40"/>
+  </workout>
+</workout_file>

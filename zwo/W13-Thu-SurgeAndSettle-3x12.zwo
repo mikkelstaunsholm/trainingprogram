@@ -1,0 +1,38 @@
+<workout_file>
+  <author>Hellsingor race plan</author>
+  <name>W13 Thu Surge and Settle 3x12</name>
+  <description>Follows accelerations out of corners and over small rises, then holds the wheel. Total 85 min.</description>
+  <sportType>bike</sportType>
+  <tags/>
+  <workout>
+    <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.75"/>
+    <IntervalsT Repeat="3" OnDuration="60" OffDuration="60" OnPower="1.00" OffPower="0.55">
+      <textevent timeoffset="0" message="Primers: fast legs | cadence 100-110"/>
+    </IntervalsT>
+    <SteadyState Duration="180" Power="0.55">
+      <textevent timeoffset="0" message="Easy spin before main set | cadence 85-95"/>
+    </SteadyState>
+    <IntervalsT Repeat="6" OnDuration="30" OffDuration="90" OnPower="1.40" OffPower="0.85">
+      <textevent timeoffset="0" message="Set 1/3 Surge / settle at tempo | cadence 90-100"/>
+    </IntervalsT>
+    <SteadyState Duration="300" Power="0.55">
+      <textevent timeoffset="0" message="Set 1/3 Easy spin | cadence 85-95"/>
+    </SteadyState>
+    <IntervalsT Repeat="6" OnDuration="30" OffDuration="90" OnPower="1.40" OffPower="0.85">
+      <textevent timeoffset="0" message="Set 2/3 Surge / settle at tempo | cadence 90-100"/>
+    </IntervalsT>
+    <SteadyState Duration="300" Power="0.55">
+      <textevent timeoffset="0" message="Set 2/3 Easy spin | cadence 85-95"/>
+    </SteadyState>
+    <IntervalsT Repeat="6" OnDuration="30" OffDuration="90" OnPower="1.40" OffPower="0.85">
+      <textevent timeoffset="0" message="Set 3/3 Surge / settle at tempo | cadence 90-100"/>
+    </IntervalsT>
+    <SteadyState Duration="300" Power="0.55">
+      <textevent timeoffset="0" message="Set 3/3 Easy spin | cadence 85-95"/>
+    </SteadyState>
+    <IntervalsT Repeat="3" OnDuration="120" OffDuration="60" OnPower="0.95" OffPower="1.08">
+      <textevent timeoffset="0" message="Under 2 min / over 1 min | cadence 90-95"/>
+    </IntervalsT>
+    <Cooldown Duration="360" PowerLow="0.60" PowerHigh="0.40"/>
+  </workout>
+</workout_file>

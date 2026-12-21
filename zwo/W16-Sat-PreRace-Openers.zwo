@@ -1,0 +1,32 @@
+<workout_file>
+  <author>Hellsingor race plan</author>
+  <name>W16 Sat Pre-Race Openers</name>
+  <description>Day-before openers. Do them outdoors on the race bike if the weather allows (final equipment check), otherwise on Zwift. Total 35 min.</description>
+  <sportType>bike</sportType>
+  <tags/>
+  <workout>
+    <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.75"/>
+    <SteadyState Duration="120" Power="0.60">
+      <textevent timeoffset="0" message="Easy spin before main set | cadence 85-95"/>
+    </SteadyState>
+    <SteadyState Duration="180" Power="0.70">
+      <textevent timeoffset="0" message="Endurance | cadence 85-95"/>
+    </SteadyState>
+    <IntervalsT Repeat="3" OnDuration="60" OffDuration="120" OnPower="1.10" OffPower="0.55">
+      <textevent timeoffset="0" message="Opener / easy spin | cadence 95-105"/>
+    </IntervalsT>
+    <FreeRide Duration="10" FlatRoad="1">
+      <textevent timeoffset="0" message="SPRINT! All-out (ERG is off for this segment)"/>
+    </FreeRide>
+    <SteadyState Duration="170" Power="0.50">
+      <textevent timeoffset="0" message="Easy spin, recover fully"/>
+    </SteadyState>
+    <FreeRide Duration="10" FlatRoad="1">
+      <textevent timeoffset="0" message="SPRINT! All-out (ERG is off for this segment)"/>
+    </FreeRide>
+    <SteadyState Duration="170" Power="0.50">
+      <textevent timeoffset="0" message="Easy spin, recover fully"/>
+    </SteadyState>
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40"/>
+  </workout>
+</workout_file>

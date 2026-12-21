@@ -1,0 +1,41 @@
+<workout_file>
+  <author>Hellsingor race plan</author>
+  <name>W05 Sat Endurance + Surges 2x6</name>
+  <description>Race repeatability starts here: surge, then settle at tempo without easing off. Total 110 min.</description>
+  <sportType>bike</sportType>
+  <tags/>
+  <workout>
+    <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.75"/>
+    <SteadyState Duration="120" Power="0.60">
+      <textevent timeoffset="0" message="Easy spin before main set | cadence 85-95"/>
+    </SteadyState>
+    <SteadyState Duration="900" Power="0.68">
+      <textevent timeoffset="0" message="Endurance | cadence 85-95"/>
+    </SteadyState>
+    <IntervalsT Repeat="6" OnDuration="30" OffDuration="90" OnPower="1.30" OffPower="0.80">
+      <textevent timeoffset="0" message="Set 1/2 Surge (out of saddle) / settle at tempo | cadence 90-100"/>
+    </IntervalsT>
+    <SteadyState Duration="300" Power="0.65">
+      <textevent timeoffset="0" message="Set 1/2 Easy spin | cadence 85-95"/>
+    </SteadyState>
+    <SteadyState Duration="900" Power="0.88">
+      <textevent timeoffset="0" message="Set 1/2 Sweet spot | cadence 85-95"/>
+    </SteadyState>
+    <SteadyState Duration="300" Power="0.65">
+      <textevent timeoffset="0" message="Set 1/2 Easy spin | cadence 85-95"/>
+    </SteadyState>
+    <IntervalsT Repeat="6" OnDuration="30" OffDuration="90" OnPower="1.30" OffPower="0.80">
+      <textevent timeoffset="0" message="Set 2/2 Surge (out of saddle) / settle at tempo | cadence 90-100"/>
+    </IntervalsT>
+    <SteadyState Duration="300" Power="0.65">
+      <textevent timeoffset="0" message="Set 2/2 Easy spin | cadence 85-95"/>
+    </SteadyState>
+    <SteadyState Duration="900" Power="0.88">
+      <textevent timeoffset="0" message="Set 2/2 Sweet spot | cadence 85-95"/>
+    </SteadyState>
+    <SteadyState Duration="300" Power="0.65">
+      <textevent timeoffset="0" message="Set 2/2 Easy spin | cadence 85-95"/>
+    </SteadyState>
+    <Cooldown Duration="540" PowerLow="0.60" PowerHigh="0.40"/>
+  </workout>
+</workout_file>

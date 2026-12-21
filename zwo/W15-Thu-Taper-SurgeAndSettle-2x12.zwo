@@ -1,0 +1,29 @@
+<workout_file>
+  <author>Hellsingor race plan</author>
+  <name>W15 Thu Taper: Surge and Settle 2x12</name>
+  <description>Taper: keeps the legs sharp. Total 60 min.</description>
+  <sportType>bike</sportType>
+  <tags/>
+  <workout>
+    <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.75"/>
+    <IntervalsT Repeat="3" OnDuration="60" OffDuration="60" OnPower="1.00" OffPower="0.55">
+      <textevent timeoffset="0" message="Primers: fast legs | cadence 100-110"/>
+    </IntervalsT>
+    <SteadyState Duration="180" Power="0.55">
+      <textevent timeoffset="0" message="Easy spin before main set | cadence 85-95"/>
+    </SteadyState>
+    <IntervalsT Repeat="6" OnDuration="30" OffDuration="90" OnPower="1.40" OffPower="0.85">
+      <textevent timeoffset="0" message="Set 1/2 Surge / settle at tempo | cadence 90-100"/>
+    </IntervalsT>
+    <SteadyState Duration="300" Power="0.55">
+      <textevent timeoffset="0" message="Set 1/2 Easy spin | cadence 85-95"/>
+    </SteadyState>
+    <IntervalsT Repeat="6" OnDuration="30" OffDuration="90" OnPower="1.40" OffPower="0.85">
+      <textevent timeoffset="0" message="Set 2/2 Surge / settle at tempo | cadence 90-100"/>
+    </IntervalsT>
+    <SteadyState Duration="300" Power="0.55">
+      <textevent timeoffset="0" message="Set 2/2 Easy spin | cadence 85-95"/>
+    </SteadyState>
+    <Cooldown Duration="420" PowerLow="0.60" PowerHigh="0.40"/>
+  </workout>
+</workout_file>
