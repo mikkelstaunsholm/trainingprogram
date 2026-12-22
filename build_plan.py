@@ -10,6 +10,7 @@ from xml.sax.saxutils import escape, quoteattr
 
 import sessions as S
 from xlsx_writer import F, Workbook, ref
+from zwo_messages import POOLS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FTP0, MAXHR0 = 280, 178
@@ -202,37 +203,154 @@ def zwo_xml(r):
            f"  <name>{escape('W%02d %s %s' % (r['week'], r['day'], r['name']))}</name>",
            f"  <description>{escape(r['purpose'] or r['name'])} Total {r['total']} min.</description>",
            '  <sportType>bike</sportType>', '  <tags/>', '  <workout>']
+    seed = r['week'] * 3 + S.DAYS.index(r['day'])
+    used = {}
 
-    def msg(text):
-        return f'      <textevent timeoffset="0" message={quoteattr(text[:110])}/>'
+    def pick(name, **kw):
+        pool = POOLS[name]
+        n = used.get(name, 0)
+        used[name] = n + 1
+        return pool[(seed + n) % len(pool)].format(**kw)
 
-    def steady(sec, p, label):
-        if p >= S.SPRINT:
-            out.append(f'    <FreeRide Duration="{sec}" FlatRoad="1">')
-            out.append(msg('SPRINT! All-out (ERG is off for this segment)'))
-            out.append('    </FreeRide>')
-        else:
-            out.append(f'    <SteadyState Duration="{sec}" Power="{p:.2f}">')
-            out.append(msg(label))
-            out.append('    </SteadyState>')
+    def cat(p):
+        return next(c for lim, c in ((0.765, 'easy'), (0.865, 'tempo'), (0.945, 'ss'), (1.055, 'thr'), (9, 'vo2')) if p <= lim)
 
-    for s in S.flatten(r['steps']):
-        label = (s.get('set', '') + ' ' + s['label']).strip() + (f" | cadence {s['cad']}" if s.get('cad') and s['cad'] != 'max' else '')
+    def is_hard(s):
+        return s['k'] == 'iv' or (s['k'] == 'ss' and cat(s['p']) != 'easy')
+
+    def big(s):
+        """True for efforts that deserve praise (not warm-up primers and openers)."""
+        return s['k'] == 'ss' or s['on'] >= 120 or s['onp'] >= 1.25
+
+    def name_of(s):
+        if s.get('p', s.get('onp')) >= S.SPRINT:
+            return 'sprints'
+        return re.split(r'[:,/(]', s['label'])[0].strip()
+
+    def emit(tag, attrs, seconds, events):
+        """Writes one segment; messages closer than 12 s to the previous one are dropped."""
+        out.append(f'    <{tag} {attrs}>')
+        last = -99
+        for t, text in sorted(events, key=lambda e: e[0]):
+            t = int(t)
+            if t == 0 or (t - last >= 12 and t <= seconds - 8):
+                assert len(text) <= 115, text
+                out.append(f'      <textevent timeoffset="{t}" message={quoteattr(text)}/>')
+                last = t
+        out.append(f'    </{tag}>')
+
+    def effort(base, d, c):
+        """Encouragement inside a work interval of d seconds starting at base."""
+        if d >= 900:
+            return [(base + d // 6, pick('form')), (base + d // 3, pick(tips)), (base + d // 2, pick('mid_' + c)),
+                    (base + 2 * d // 3, pick('form')), (base + 5 * d // 6, pick('late')), (base + d - 60, pick('lastmin'))]
+        if d >= 480:
+            return [(base + d // 4, pick('form')), (base + d // 2, pick('mid_' + c)), (base + 3 * d // 4, pick('late')),
+                    (base + d - 60, pick('lastmin'))]
+        if d >= 120:
+            return [(base + d // 2, pick('mid_' + c)), (base + d - 30, pick('last30'))]
+        if d >= 45:
+            return [(base + d - 20, pick('short_end'))]
+        return []
+
+    steps = S.flatten(r['steps'])
+    final = max(i for i, s in enumerate(steps) if is_hard(s))
+    tips = 'tip_long' if r['total'] > 60 else 'tip'
+    if r['week'] == 16:
+        tomorrow = {'Tue': 'Tomorrow: 20 min of core and mobility.', 'Thu': 'Tomorrow: full rest. Check the bike and pack your bag.',
+                    'Sat': 'Tomorrow: RACE DAY. The work is done. You are ready.'}[r['day']]
+    else:
+        nxt_day = S.DAYS[S.DAYS.index(r['day']) + 1]
+        tomorrow = 'Tomorrow: ' + S.SESSION_TITLE[S.strength_for(r['week'], nxt_day)[1]] + '.'
+
+    for i, s in enumerate(steps):
+        pre = s['set'] + ': ' if s.get('set') else ''
+        cad = f" | cadence {s['cad']}" if s.get('cad') and s['cad'] != 'max' else ''
+        prev = steps[i - 1] if i else None
+        nxt = steps[i + 1] if i + 1 < len(steps) else None
         if s['k'] == 'wu':
-            out.append(f'    <Warmup Duration="{s["sec"]}" PowerLow="{s["lo"]:.2f}" PowerHigh="{s["hi"]:.2f}"/>')
+            emit('Warmup', f'Duration="{s["sec"]}" PowerLow="{s["lo"]:.2f}" PowerHigh="{s["hi"]:.2f}"', s['sec'],
+                 [(0, f"Welcome! Today: {r['name']}, {r['total']} min."), (120, pick('warm')), (330, pick('joke')),
+                  (s['sec'] - 20, 'Warm-up ramp done. Here we go.')])
         elif s['k'] == 'cd':
-            out.append(f'    <Cooldown Duration="{s["sec"]}" PowerLow="{s["hi"]:.2f}" PowerHigh="{s["lo"]:.2f}"/>')
+            emit('Cooldown', f'Duration="{s["sec"]}" PowerLow="{s["hi"]:.2f}" PowerHigh="{s["lo"]:.2f}"', s['sec'],
+                 [(0, pick('finish')), (90, 'Recovery starts now: carbohydrate + 20-30 g protein within the hour.'),
+                  (180, tomorrow), (s['sec'] - 30, 'Mark it done in the Excel plan. See you next time.')])
+        elif s['k'] == 'ss' and s['p'] >= S.SPRINT:
+            emit('FreeRide', f'Duration="{s["sec"]}" FlatRoad="1"', s['sec'], [(0, 'SPRINT to the line! All-out. ERG is off - this is all you.')])
         elif s['k'] == 'ss':
-            steady(s['sec'], s['p'], label)
+            sec, c = s['sec'], cat(s['p'])
+            ev = [(0, pre + s['label'] + cad)]
+            if c != 'easy' and nxt and nxt['k'] == 'ss' and nxt['p'] >= S.SPRINT:
+                ev += [e for e in effort(0, sec, c) if e[0] < sec - 40] + [(sec - 15, 'Sprint in 15 s. Pick your gear and get ready!')]
+            elif c != 'easy':
+                ev += effort(0, sec, c)
+            else:
+                if prev and is_hard(prev) and big(prev) and sec >= 45:
+                    ev.append((12, pick('day_done' if i - 1 == final else 'praise')))
+                if sec >= 300:
+                    ev += [(t, pick('joke' if n % 2 else tips)) for n, t in enumerate(range(150, sec - 60, 180))]
+                elif sec >= 150:
+                    ev.append((sec // 2, pick('joke')))
+                if nxt and is_hard(nxt) and sec >= 60:
+                    ev.append((sec - 15, f'15 s to go. Next: {name_of(nxt)}. Deep breath.'))
+            emit('SteadyState', f'Duration="{sec}" Power="{s["p"]:.2f}"', sec, ev)
         elif s['onp'] >= S.SPRINT:
-            for _ in range(s['reps']):
-                steady(s['on'], s['onp'], label)
-                steady(s['off'], s['offp'], 'Easy spin, recover fully')
+            for n in range(s['reps']):
+                emit('FreeRide', f'Duration="{s["on"]}" FlatRoad="1"', s['on'],
+                     [(0, f"SPRINT {n + 1}/{s['reps']}! All-out. ERG is off - this is all you.")])
+                ev = [(0, 'Easy spin, recover fully'), (12, pick('sprint_done'))]
+                if n < s['reps'] - 1:
+                    ev.append((s['off'] - 15, 'Next sprint in 15 s. Pick your gear and wind it up.'))
+                emit('SteadyState', f'Duration="{s["off"]}" Power="{s["offp"]:.2f}"', s['off'], ev)
         else:
-            out.append(f'    <IntervalsT Repeat="{s["reps"]}" OnDuration="{s["on"]}" OffDuration="{s["off"]}" '
-                       f'OnPower="{s["onp"]:.2f}" OffPower="{s["offp"]:.2f}">')
-            out.append(msg(label))
-            out.append('    </IntervalsT>')
+            reps, on, off = s['reps'], s['on'], s['off']
+            a, _, b = s['label'].partition(' / ')
+            ev = []
+            for n in range(reps):
+                base, last = n * (on + off), n == reps - 1
+                count = f'{n + 1}/{reps}'
+                if s['offp'] > s['onp']:  # over-unders
+                    ev.append((base, f'{pre}UNDER {count}: just below threshold{cad}' if n == 0 else f'UNDER {count}. Settle just below threshold.'))
+                    if on >= 120:
+                        ev.append((base + on // 2, pick('under')))
+                    ev.append((base + on, 'Last OVER of the set. All the way to the end!' if last else pick('over')))
+                elif on < 45:  # surges and 30/15s
+                    if n == 0:
+                        ev.append((base, f'{pre}{a} {count}: GO!{cad}'))
+                    elif last:
+                        ev.append((base, f'GO! Last one, {count}. Make it count.'))
+                    else:
+                        ev.append((base, f'GO! {count}' + (' - over halfway.' if reps >= 6 and n == reps // 2 else '')))
+                    if off >= 45:
+                        ev.append((base + on + 2, pick('day_done' if i == final else 'set_done') if last else pick('settle')))
+                        if off >= 90 and not last:
+                            ev.append((base + on + off - 12, 'Next surge in 10 s. Move up, get ready.'))
+                else:
+                    praise = big(s)
+                    if n == 0:
+                        ev.append((base, f'{pre}{a} {count}{cad}'))
+                    elif last:
+                        ev.append((base, f"{pick('last')} ({count})" if praise else f'{count}. Last one.'))
+                    else:
+                        ev.append((base, f'{a} {count}. Same again.'))
+                    ev += effort(base, on, cat(s['onp']))
+                    if off >= 300:
+                        ev += [(base + on + off // 3, pick(tips)), (base + on + 2 * off // 3, pick('joke'))]
+                    elif off >= 180:
+                        ev.append((base + on + off // 2, pick('joke')))
+                    if off >= 45:
+                        if last:
+                            ev.append((base + on + 3, pick('day_done' if i == final else 'set_done') if praise else 'Good. Legs are awake.'))
+                        else:
+                            if praise:
+                                ev.append((base + on + 3, pick('done', d=n + 1, r=reps - n - 1, n=reps)))
+                            if off >= 60:
+                                ev.append((base + on + off - 12, pick('countdown')))
+            if nxt and is_hard(nxt) and off >= 60 and s['offp'] <= s['onp']:
+                ev.append((reps * (on + off) - 15, f'15 s to go. Next: {name_of(nxt)}. Deep breath.'))
+            emit('IntervalsT', f'Repeat="{reps}" OnDuration="{on}" OffDuration="{off}" OnPower="{s["onp"]:.2f}" OffPower="{s["offp"]:.2f}"',
+                 reps * (on + off), ev)
     out += ['  </workout>', '</workout_file>', '']
     return '\n'.join(out)
 
@@ -251,6 +369,8 @@ How to import
 How to use
 - All targets are a percentage of the FTP set in Zwift. After each Ramp Test (16 Jan, 13 Feb, 13 Mar) accept the new FTP
   in Zwift and type it into the "Start here" sheet of the Excel plan. The watts in both places then match.
+- Each workout shows on-screen messages: what to do, rep counts, countdowns, encouragement and the odd joke.
+  To change them, edit zwo_messages.py and run build_plan.py.
 - Use ERG mode for everything. Sprints are written as free-ride segments, so ERG switches off by itself: go all-out.
 - Files named "...Fallback..." replace the outdoor rides on 20 March, 27 March and 3 April if the weather is unsafe.
 - The three FTP tests are not included: use Zwift's own test under Workouts -> FTP Tests -> Ramp Test.

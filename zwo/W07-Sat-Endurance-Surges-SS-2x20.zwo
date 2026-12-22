@@ -5,25 +5,107 @@
   <sportType>bike</sportType>
   <tags/>
   <workout>
-    <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.75"/>
+    <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.75">
+      <textevent timeoffset="0" message="Welcome! Today: Endurance + Surges + Sweet Spot 2x20, 115 min."/>
+      <textevent timeoffset="120" message="Easy does it. The warm-up is free speed for later."/>
+      <textevent timeoffset="330" message="Cycling: where you pay extra for a bike that weighs less than your lunch."/>
+      <textevent timeoffset="580" message="Warm-up ramp done. Here we go."/>
+    </Warmup>
     <SteadyState Duration="120" Power="0.60">
       <textevent timeoffset="0" message="Easy spin before main set | cadence 85-95"/>
     </SteadyState>
     <SteadyState Duration="600" Power="0.68">
       <textevent timeoffset="0" message="Endurance | cadence 85-95"/>
+      <textevent timeoffset="150" message="Long ride today: eat something now, 20-30 g of carbohydrate."/>
+      <textevent timeoffset="330" message='Fun fact: nobody has ever said "I wish I had skipped that workout".'/>
+      <textevent timeoffset="510" message="Shoulders down, hands light."/>
+      <textevent timeoffset="585" message="15 s to go. Next: Surge. Deep breath."/>
     </SteadyState>
     <IntervalsT Repeat="10" OnDuration="30" OffDuration="90" OnPower="1.35" OffPower="0.80">
-      <textevent timeoffset="0" message="Surge / settle at tempo | cadence 90-100"/>
+      <textevent timeoffset="0" message="Surge 1/10: GO! | cadence 90-100"/>
+      <textevent timeoffset="32" message="Good. Now hold the pace - no easing off."/>
+      <textevent timeoffset="108" message="Next surge in 10 s. Move up, get ready."/>
+      <textevent timeoffset="120" message="GO! 2/10"/>
+      <textevent timeoffset="152" message="That is race rhythm. Recover while riding."/>
+      <textevent timeoffset="228" message="Next surge in 10 s. Move up, get ready."/>
+      <textevent timeoffset="240" message="GO! 3/10"/>
+      <textevent timeoffset="272" message="Nice jump. Stay low, stay smooth."/>
+      <textevent timeoffset="348" message="Next surge in 10 s. Move up, get ready."/>
+      <textevent timeoffset="360" message="GO! 4/10"/>
+      <textevent timeoffset="392" message="In the race this is where others get dropped. Not you."/>
+      <textevent timeoffset="468" message="Next surge in 10 s. Move up, get ready."/>
+      <textevent timeoffset="480" message="GO! 5/10"/>
+      <textevent timeoffset="512" message="Good legs. Find your breathing again."/>
+      <textevent timeoffset="588" message="Next surge in 10 s. Move up, get ready."/>
+      <textevent timeoffset="600" message="GO! 6/10 - over halfway."/>
+      <textevent timeoffset="632" message="Settle. Back on the wheel, breathe."/>
+      <textevent timeoffset="708" message="Next surge in 10 s. Move up, get ready."/>
+      <textevent timeoffset="720" message="GO! 7/10"/>
+      <textevent timeoffset="752" message="Good. Now hold the pace - no easing off."/>
+      <textevent timeoffset="828" message="Next surge in 10 s. Move up, get ready."/>
+      <textevent timeoffset="840" message="GO! 8/10"/>
+      <textevent timeoffset="872" message="That is race rhythm. Recover while riding."/>
+      <textevent timeoffset="948" message="Next surge in 10 s. Move up, get ready."/>
+      <textevent timeoffset="960" message="GO! 9/10"/>
+      <textevent timeoffset="992" message="Nice jump. Stay low, stay smooth."/>
+      <textevent timeoffset="1068" message="Next surge in 10 s. Move up, get ready."/>
+      <textevent timeoffset="1080" message="GO! Last one, 10/10. Make it count."/>
+      <textevent timeoffset="1112" message="Set complete. That is money in the FTP bank."/>
     </IntervalsT>
     <SteadyState Duration="300" Power="0.65">
       <textevent timeoffset="0" message="Easy spin | cadence 85-95"/>
+      <textevent timeoffset="12" message="Well done. Shake out the legs, drink."/>
+      <textevent timeoffset="150" message="Fuel check: a gel, a banana or a bar. The last part of the ride will thank you."/>
+      <textevent timeoffset="285" message="15 s to go. Next: Sweet spot. Deep breath."/>
     </SteadyState>
     <IntervalsT Repeat="2" OnDuration="1200" OffDuration="300" OnPower="0.88" OffPower="0.65">
-      <textevent timeoffset="0" message="Sweet spot / endurance | cadence 85-95"/>
+      <textevent timeoffset="0" message="Sweet spot 1/2 | cadence 85-95"/>
+      <textevent timeoffset="200" message="Settle in. Smooth circles, quiet upper body."/>
+      <textevent timeoffset="400" message="Check the fan. Cool rider = more watts."/>
+      <textevent timeoffset="600" message="Half done. This is where FTP gets built: steady, boring, effective."/>
+      <textevent timeoffset="800" message="Find the rhythm. Breathe deep into the belly."/>
+      <textevent timeoffset="1000" message="Three quarters done. Anyone can do the first half - this part counts."/>
+      <textevent timeoffset="1140" message="60 seconds left. You are doing really well - hold it to the line."/>
+      <textevent timeoffset="1203" message="Great work. 1 down, 1 to go."/>
+      <textevent timeoffset="1300" message="Practise race fuelling: eat and drink while holding the pace."/>
+      <textevent timeoffset="1400" message="No headwind, no rain, no potholes. Enjoy it - April will be different."/>
+      <textevent timeoffset="1488" message="10 seconds. Hands on the bars, here we go."/>
+      <textevent timeoffset="1500" message="Final one. This is the rep that makes you faster. (2/2)"/>
+      <textevent timeoffset="1700" message="Relax everything that is not pedalling."/>
+      <textevent timeoffset="1900" message="Wipe the sweat, sit tall for a moment, then back to it."/>
+      <textevent timeoffset="2100" message="Halfway there and right on target. Keep it smooth."/>
+      <textevent timeoffset="2300" message="Form check: shoulders down, hands light, jaw loose."/>
+      <textevent timeoffset="2500" message="Now it matters. Hold the watts, relax the face."/>
+      <textevent timeoffset="2640" message="Final minute. Smooth and strong. Almost there."/>
+      <textevent timeoffset="2703" message="Done! Nobody saw that except you. It still counts."/>
+      <textevent timeoffset="2800" message="Long ride today: eat something now, 20-30 g of carbohydrate."/>
+      <textevent timeoffset="2900" message="Why can a bicycle not stand on its own? It is two-tired. You are not. Yet."/>
+      <textevent timeoffset="2985" message="15 s to go. Next: Surge. Deep breath."/>
     </IntervalsT>
     <IntervalsT Repeat="6" OnDuration="30" OffDuration="90" OnPower="1.35" OffPower="0.80">
-      <textevent timeoffset="0" message="Surge / settle at tempo | cadence 90-100"/>
+      <textevent timeoffset="0" message="Surge 1/6: GO! | cadence 90-100"/>
+      <textevent timeoffset="32" message="In the race this is where others get dropped. Not you."/>
+      <textevent timeoffset="108" message="Next surge in 10 s. Move up, get ready."/>
+      <textevent timeoffset="120" message="GO! 2/6"/>
+      <textevent timeoffset="152" message="Good legs. Find your breathing again."/>
+      <textevent timeoffset="228" message="Next surge in 10 s. Move up, get ready."/>
+      <textevent timeoffset="240" message="GO! 3/6"/>
+      <textevent timeoffset="272" message="Settle. Back on the wheel, breathe."/>
+      <textevent timeoffset="348" message="Next surge in 10 s. Move up, get ready."/>
+      <textevent timeoffset="360" message="GO! 4/6 - over halfway."/>
+      <textevent timeoffset="392" message="Good. Now hold the pace - no easing off."/>
+      <textevent timeoffset="468" message="Next surge in 10 s. Move up, get ready."/>
+      <textevent timeoffset="480" message="GO! 5/6"/>
+      <textevent timeoffset="512" message="That is race rhythm. Recover while riding."/>
+      <textevent timeoffset="588" message="Next surge in 10 s. Move up, get ready."/>
+      <textevent timeoffset="600" message="GO! Last one, 6/6. Make it count."/>
+      <textevent timeoffset="632" message="Hard part over. You nailed it."/>
     </IntervalsT>
-    <Cooldown Duration="360" PowerLow="0.60" PowerHigh="0.40"/>
+    <Cooldown Duration="360" PowerLow="0.60" PowerHigh="0.40">
+      <textevent timeoffset="0" message="Workout done! That was a proper session. Well done."/>
+      <textevent timeoffset="90" message="Recovery starts now: carbohydrate + 20-30 g protein within the hour."/>
+      <textevent timeoffset="180" message="Tomorrow: Strength A: heavy legs + posterior chain."/>
+      <textevent timeoffset="330" message="Mark it done in the Excel plan. See you next time."/>
+    </Cooldown>
   </workout>
 </workout_file>

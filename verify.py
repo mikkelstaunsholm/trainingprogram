@@ -306,10 +306,11 @@ def main():
         if m:
             referenced[m.group(0)] = None if x['type'] == 'Outdoor' else x['min']
     assert set(referenced) == files, (set(referenced) ^ files)
+    total_messages = 0
     for f in sorted(files):
         root = ET.parse(os.path.join(folder, f)).getroot()
         assert root.tag == 'workout_file' and root.find('sportType').text == 'bike' and root.find('name').text
-        sec = 0
+        sec = messages = 0
         for el in root.find('workout'):
             assert el.tag in ('Warmup', 'Cooldown', 'SteadyState', 'IntervalsT', 'FreeRide'), el.tag
             if el.tag == 'IntervalsT':
@@ -319,12 +320,20 @@ def main():
                 sec += int(el.get('Duration'))
                 powers = [el.get(k) for k in ('Power', 'PowerLow', 'PowerHigh') if el.get(k)]
             assert all(0.3 <= float(p) <= 1.5 for p in powers), (f, powers)
+            length = int(el.get('Repeat')) * (int(el.get('OnDuration')) + int(el.get('OffDuration'))) if el.tag == 'IntervalsT' else int(el.get('Duration'))
+            offsets = [int(t.get('timeoffset')) for t in el]
+            assert offsets and offsets[0] == 0 and all(0 <= t < length for t in offsets), (f, el.tag, offsets)
+            assert all(y - x >= 12 for x, y in zip(offsets, offsets[1:])), (f, el.tag, offsets)
+            assert all(t.tag == 'textevent' and 0 < len(t.get('message')) <= 115 for t in el), f
+            messages += len(offsets)
         assert sec % 300 == 0 and 30 * 60 <= sec <= 120 * 60, (f, sec)
+        assert messages >= sec / 150, (f, messages)  # at least one message per 2.5 min on average
+        total_messages += messages
         if referenced[f]:
             assert sec == referenced[f] * 60, (f, sec, referenced[f])
     with zipfile.ZipFile(os.path.join(HERE, 'zwift_workouts.zip')) as z:
         assert {n for n in z.namelist() if n.endswith('.zwo')} == files and 'README.txt' in z.namelist()
-    print(f'zwo: {len(files)} files, valid XML, 30-120 min each, durations equal to the plan, zip complete')
+    print(f'zwo: {len(files)} files, valid XML, 30-120 min each, durations equal to the plan, zip complete; {total_messages} on-screen messages, none overlapping')
 
     # 5. workout sheet step totals equal the plan duration
     zw = sheets['Zwift workouts']

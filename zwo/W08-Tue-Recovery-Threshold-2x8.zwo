@@ -5,16 +5,50 @@
   <sportType>bike</sportType>
   <tags/>
   <workout>
-    <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.75"/>
+    <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.75">
+      <textevent timeoffset="0" message="Welcome! Today: Recovery week: Threshold 2x8, 50 min."/>
+      <textevent timeoffset="120" message="Fan on? Bottle within reach? Towel? Good. Then nothing can stop you."/>
+      <textevent timeoffset="330" message="The sofa will still be there afterwards. It always is."/>
+      <textevent timeoffset="580" message="Warm-up ramp done. Here we go."/>
+    </Warmup>
     <IntervalsT Repeat="3" OnDuration="60" OffDuration="60" OnPower="1.00" OffPower="0.55">
-      <textevent timeoffset="0" message="Primers: fast legs | cadence 100-110"/>
+      <textevent timeoffset="0" message="Primers: fast legs 1/3 | cadence 100-110"/>
+      <textevent timeoffset="40" message="20 seconds. Hold it!"/>
+      <textevent timeoffset="108" message="Next one in 10 s. Deep breath."/>
+      <textevent timeoffset="120" message="Primers: fast legs 2/3. Same again."/>
+      <textevent timeoffset="160" message="20 s left. All the way through."/>
+      <textevent timeoffset="228" message="10 seconds. Hands on the bars, here we go."/>
+      <textevent timeoffset="240" message="3/3. Last one."/>
+      <textevent timeoffset="280" message="Almost there. Do not fade."/>
+      <textevent timeoffset="303" message="Good. Legs are awake."/>
     </IntervalsT>
     <SteadyState Duration="180" Power="0.55">
       <textevent timeoffset="0" message="Easy spin before main set | cadence 85-95"/>
+      <textevent timeoffset="90" message="Cycling: where you pay extra for a bike that weighs less than your lunch."/>
+      <textevent timeoffset="165" message="15 s to go. Next: Threshold. Deep breath."/>
     </SteadyState>
     <IntervalsT Repeat="2" OnDuration="480" OffDuration="240" OnPower="1.00" OffPower="0.55">
-      <textevent timeoffset="0" message="Threshold / easy spin | cadence 85-95"/>
+      <textevent timeoffset="0" message="Threshold 1/2 | cadence 85-95"/>
+      <textevent timeoffset="120" message="Form check: shoulders down, hands light, jaw loose."/>
+      <textevent timeoffset="240" message="Halfway. It should feel hard now. That means it is working."/>
+      <textevent timeoffset="360" message="You are doing great. Do not give back a single watt now."/>
+      <textevent timeoffset="420" message="Last minute! Finish as strong as you started."/>
+      <textevent timeoffset="483" message="That is how it is done. 1 down, 1 to go."/>
+      <textevent timeoffset="600" message='Fun fact: nobody has ever said "I wish I had skipped that workout".'/>
+      <textevent timeoffset="708" message="Get ready. 10 s."/>
+      <textevent timeoffset="720" message="LAST ONE. Make it your best. (2/2)"/>
+      <textevent timeoffset="840" message="Settle in. Smooth circles, quiet upper body."/>
+      <textevent timeoffset="960" message="Half done. Stay on the number, not above it."/>
+      <textevent timeoffset="1080" message="Three quarters done. Anyone can do the first half - this part counts."/>
+      <textevent timeoffset="1140" message="60 seconds left. You are doing really well - hold it to the line."/>
+      <textevent timeoffset="1203" message="That is the hard work done for today. Chapeau!"/>
+      <textevent timeoffset="1320" message="No headwind, no rain, no potholes. Enjoy it - April will be different."/>
     </IntervalsT>
-    <Cooldown Duration="420" PowerLow="0.60" PowerHigh="0.40"/>
+    <Cooldown Duration="420" PowerLow="0.60" PowerHigh="0.40">
+      <textevent timeoffset="0" message="Session complete. Chapeau!"/>
+      <textevent timeoffset="90" message="Recovery starts now: carbohydrate + 20-30 g protein within the hour."/>
+      <textevent timeoffset="180" message="Tomorrow: Strength B: upper body + core."/>
+      <textevent timeoffset="390" message="Mark it done in the Excel plan. See you next time."/>
+    </Cooldown>
   </workout>
 </workout_file>

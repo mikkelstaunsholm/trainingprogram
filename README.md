@@ -5,4 +5,5 @@
 - `cycling_training_plan.xlsx`: the plan (start on the "Start here" sheet).
 - `zwift_workouts.zip` / `zwo/`: Zwift workout files; import instructions in `zwo/README.txt`.
 - `sessions.py`: all sessions as data. After editing, run `python3 build_plan.py` and `python3 verify.py` (standard library only).
+- `zwo_messages.py`: the on-screen messages shown during the Zwift workouts (encouragement, countdowns, jokes). Edit and rebuild to change them.
 - `race_course_lap.gpx`: one lap of the race course.

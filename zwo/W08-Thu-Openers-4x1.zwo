@@ -5,16 +5,43 @@
   <sportType>bike</sportType>
   <tags/>
   <workout>
-    <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.75"/>
+    <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.75">
+      <textevent timeoffset="0" message="Welcome! Today: Openers 4x1, 40 min."/>
+      <textevent timeoffset="120" message="Check: fan, bottle, towel, music. The four pillars of indoor training."/>
+      <textevent timeoffset="330" message='Fun fact: nobody has ever said "I wish I had skipped that workout".'/>
+      <textevent timeoffset="580" message="Warm-up ramp done. Here we go."/>
+    </Warmup>
     <SteadyState Duration="120" Power="0.60">
       <textevent timeoffset="0" message="Easy spin before main set | cadence 85-95"/>
+      <textevent timeoffset="105" message="15 s to go. Next: Opener. Deep breath."/>
     </SteadyState>
     <IntervalsT Repeat="4" OnDuration="60" OffDuration="180" OnPower="1.10" OffPower="0.55">
-      <textevent timeoffset="0" message="Opener / easy spin | cadence 95-105"/>
+      <textevent timeoffset="0" message="Opener 1/4 | cadence 95-105"/>
+      <textevent timeoffset="40" message="Almost there. Do not fade."/>
+      <textevent timeoffset="150" message="No headwind, no rain, no potholes. Enjoy it - April will be different."/>
+      <textevent timeoffset="228" message="Get ready. 10 s."/>
+      <textevent timeoffset="240" message="Opener 2/4. Same again."/>
+      <textevent timeoffset="280" message="20 s. Keep the legs turning!"/>
+      <textevent timeoffset="390" message="Why can a bicycle not stand on its own? It is two-tired. You are not. Yet."/>
+      <textevent timeoffset="468" message="10 s to go. You know what to do."/>
+      <textevent timeoffset="480" message="Opener 3/4. Same again."/>
+      <textevent timeoffset="520" message="20 seconds. Hold it!"/>
+      <textevent timeoffset="630" message="N+1: the correct number of bikes is always one more than you own."/>
+      <textevent timeoffset="708" message="Next one in 10 s. Deep breath."/>
+      <textevent timeoffset="720" message="4/4. Last one."/>
+      <textevent timeoffset="760" message="20 s left. All the way through."/>
+      <textevent timeoffset="783" message="Good. Legs are awake."/>
+      <textevent timeoffset="870" message='"It never gets easier, you just go faster." - Greg LeMond'/>
     </IntervalsT>
     <SteadyState Duration="300" Power="0.65">
       <textevent timeoffset="0" message="Endurance | cadence 85-95"/>
+      <textevent timeoffset="150" message="Check the fan. Cool rider = more watts."/>
     </SteadyState>
-    <Cooldown Duration="420" PowerLow="0.60" PowerHigh="0.40"/>
+    <Cooldown Duration="420" PowerLow="0.60" PowerHigh="0.40">
+      <textevent timeoffset="0" message="Finished. You showed up and did the work - that is the whole secret."/>
+      <textevent timeoffset="90" message="Recovery starts now: carbohydrate + 20-30 g protein within the hour."/>
+      <textevent timeoffset="180" message="Tomorrow: Strength C: single-leg + core."/>
+      <textevent timeoffset="390" message="Mark it done in the Excel plan. See you next time."/>
+    </Cooldown>
   </workout>
 </workout_file>

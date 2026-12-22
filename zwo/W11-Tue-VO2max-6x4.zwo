@@ -5,16 +5,70 @@
   <sportType>bike</sportType>
   <tags/>
   <workout>
-    <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.75"/>
+    <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.75">
+      <textevent timeoffset="0" message="Welcome! Today: VO2max 6x4, 75 min."/>
+      <textevent timeoffset="120" message="Easy does it. The warm-up is free speed for later."/>
+      <textevent timeoffset="330" message="The fan is your only tailwind today. Thank it."/>
+      <textevent timeoffset="580" message="Warm-up ramp done. Here we go."/>
+    </Warmup>
     <IntervalsT Repeat="3" OnDuration="60" OffDuration="60" OnPower="1.00" OffPower="0.55">
-      <textevent timeoffset="0" message="Primers: fast legs | cadence 100-110"/>
+      <textevent timeoffset="0" message="Primers: fast legs 1/3 | cadence 100-110"/>
+      <textevent timeoffset="40" message="20 s left. All the way through."/>
+      <textevent timeoffset="108" message="10 seconds. Hands on the bars, here we go."/>
+      <textevent timeoffset="120" message="Primers: fast legs 2/3. Same again."/>
+      <textevent timeoffset="160" message="Almost there. Do not fade."/>
+      <textevent timeoffset="228" message="Get ready. 10 s."/>
+      <textevent timeoffset="240" message="3/3. Last one."/>
+      <textevent timeoffset="280" message="20 s. Keep the legs turning!"/>
+      <textevent timeoffset="303" message="Good. Legs are awake."/>
     </IntervalsT>
     <SteadyState Duration="180" Power="0.55">
       <textevent timeoffset="0" message="Easy spin before main set | cadence 85-95"/>
+      <textevent timeoffset="90" message="Somewhere a rival is on the sofa right now. Lovely."/>
+      <textevent timeoffset="165" message="15 s to go. Next: VO2max. Deep breath."/>
     </SteadyState>
     <IntervalsT Repeat="6" OnDuration="240" OffDuration="240" OnPower="1.14" OffPower="0.50">
-      <textevent timeoffset="0" message="VO2max / easy spin | cadence 95-105"/>
+      <textevent timeoffset="0" message="VO2max 1/6 | cadence 95-105"/>
+      <textevent timeoffset="120" message="Half done. Do not look at the clock. Just the next 10 seconds."/>
+      <textevent timeoffset="210" message="30 s left. Do not let the power sag now."/>
+      <textevent timeoffset="243" message="Nicely done. 5 more like that."/>
+      <textevent timeoffset="360" message="That puddle under the bike? That is called evidence."/>
+      <textevent timeoffset="468" message="10 s to go. You know what to do."/>
+      <textevent timeoffset="480" message="VO2max 2/6. Same again."/>
+      <textevent timeoffset="600" message="Halfway. This is the bit that raises your ceiling."/>
+      <textevent timeoffset="690" message="Half a minute. You can do anything for 30 seconds."/>
+      <textevent timeoffset="723" message="That is how it is done. 2 down, 4 to go."/>
+      <textevent timeoffset="840" message="Your Zwift avatar never gets tired. Show-off."/>
+      <textevent timeoffset="948" message="Next one in 10 s. Deep breath."/>
+      <textevent timeoffset="960" message="VO2max 3/6. Same again."/>
+      <textevent timeoffset="1080" message="Half done. It hurts because it works. Stay on it!"/>
+      <textevent timeoffset="1170" message="30 s. Strong to the end - you have got this."/>
+      <textevent timeoffset="1203" message="Great work. 3 down, 3 to go."/>
+      <textevent timeoffset="1320" message="A flat road is just a hill that gave up."/>
+      <textevent timeoffset="1428" message="10 seconds. Hands on the bars, here we go."/>
+      <textevent timeoffset="1440" message="VO2max 4/6. Same again."/>
+      <textevent timeoffset="1560" message="Halfway. Breathing like a steam train = correct."/>
+      <textevent timeoffset="1650" message="30 seconds! Stay on it."/>
+      <textevent timeoffset="1683" message="4 done, 2 left. That was right on target."/>
+      <textevent timeoffset="1800" message="The sofa will still be there afterwards. It always is."/>
+      <textevent timeoffset="1908" message="Get ready. 10 s."/>
+      <textevent timeoffset="1920" message="VO2max 5/6. Same again."/>
+      <textevent timeoffset="2040" message="Half done. Do not look at the clock. Just the next 10 seconds."/>
+      <textevent timeoffset="2130" message="30 s left. Do not let the power sag now."/>
+      <textevent timeoffset="2163" message="Strong! 5 of 6 in the bag."/>
+      <textevent timeoffset="2280" message="Cycling: where you pay extra for a bike that weighs less than your lunch."/>
+      <textevent timeoffset="2388" message="10 s to go. You know what to do."/>
+      <textevent timeoffset="2400" message="Final one. This is the rep that makes you faster. (6/6)"/>
+      <textevent timeoffset="2520" message="Halfway. This is the bit that raises your ceiling."/>
+      <textevent timeoffset="2610" message="Half a minute. You can do anything for 30 seconds."/>
+      <textevent timeoffset="2643" message="That is the hard work done for today. Chapeau!"/>
+      <textevent timeoffset="2760" message='Fun fact: nobody has ever said "I wish I had skipped that workout".'/>
     </IntervalsT>
-    <Cooldown Duration="480" PowerLow="0.60" PowerHigh="0.40"/>
+    <Cooldown Duration="480" PowerLow="0.60" PowerHigh="0.40">
+      <textevent timeoffset="0" message="That is it! Legs: tired. Rider: faster. Fair trade."/>
+      <textevent timeoffset="90" message="Recovery starts now: carbohydrate + 20-30 g protein within the hour."/>
+      <textevent timeoffset="180" message="Tomorrow: Strength B: upper body + core."/>
+      <textevent timeoffset="450" message="Mark it done in the Excel plan. See you next time."/>
+    </Cooldown>
   </workout>
 </workout_file>

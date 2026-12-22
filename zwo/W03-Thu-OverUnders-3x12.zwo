@@ -5,31 +5,92 @@
   <sportType>bike</sportType>
   <tags/>
   <workout>
-    <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.75"/>
+    <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.75">
+      <textevent timeoffset="0" message="Welcome! Today: Over-Unders 3x12, 75 min."/>
+      <textevent timeoffset="120" message="Nobody ever regretted a proper warm-up. Spin it up gently."/>
+      <textevent timeoffset="330" message="Cycling: where you pay extra for a bike that weighs less than your lunch."/>
+      <textevent timeoffset="580" message="Warm-up ramp done. Here we go."/>
+    </Warmup>
     <IntervalsT Repeat="3" OnDuration="60" OffDuration="60" OnPower="1.00" OffPower="0.55">
-      <textevent timeoffset="0" message="Primers: fast legs | cadence 100-110"/>
+      <textevent timeoffset="0" message="Primers: fast legs 1/3 | cadence 100-110"/>
+      <textevent timeoffset="40" message="20 s. Keep the legs turning!"/>
+      <textevent timeoffset="108" message="10 s to go. You know what to do."/>
+      <textevent timeoffset="120" message="Primers: fast legs 2/3. Same again."/>
+      <textevent timeoffset="160" message="20 seconds. Hold it!"/>
+      <textevent timeoffset="228" message="Next one in 10 s. Deep breath."/>
+      <textevent timeoffset="240" message="3/3. Last one."/>
+      <textevent timeoffset="280" message="20 s left. All the way through."/>
+      <textevent timeoffset="303" message="Good. Legs are awake."/>
     </IntervalsT>
     <SteadyState Duration="180" Power="0.55">
       <textevent timeoffset="0" message="Easy spin before main set | cadence 85-95"/>
+      <textevent timeoffset="90" message='Fun fact: nobody has ever said "I wish I had skipped that workout".'/>
+      <textevent timeoffset="165" message="15 s to go. Next: Under 2 min. Deep breath."/>
     </SteadyState>
     <IntervalsT Repeat="4" OnDuration="120" OffDuration="60" OnPower="0.95" OffPower="1.05">
-      <textevent timeoffset="0" message="Set 1/3 Under 2 min / over 1 min | cadence 90-95"/>
+      <textevent timeoffset="0" message="Set 1/3: UNDER 1/4: just below threshold | cadence 90-95"/>
+      <textevent timeoffset="60" message="Stay just below the line. Smooth."/>
+      <textevent timeoffset="120" message="OVER! Like closing a gap. Go."/>
+      <textevent timeoffset="180" message="UNDER 2/4. Settle just below threshold."/>
+      <textevent timeoffset="240" message="The under is your recovery. Yes, really."/>
+      <textevent timeoffset="300" message="OVER! Up you go. One minute."/>
+      <textevent timeoffset="360" message="UNDER 3/4. Settle just below threshold."/>
+      <textevent timeoffset="420" message="Calm breathing. Clear the legs while still working."/>
+      <textevent timeoffset="480" message="OVER. Push now, recover in the under."/>
+      <textevent timeoffset="540" message="UNDER 4/4. Settle just below threshold."/>
+      <textevent timeoffset="600" message="Hold it steady. This is what makes you hard to drop."/>
+      <textevent timeoffset="660" message="Last OVER of the set. All the way to the end!"/>
     </IntervalsT>
     <SteadyState Duration="300" Power="0.55">
-      <textevent timeoffset="0" message="Set 1/3 Easy spin | cadence 85-95"/>
+      <textevent timeoffset="0" message="Set 1/3: Easy spin | cadence 85-95"/>
+      <textevent timeoffset="12" message="Good one. Easy legs now - you earned it."/>
+      <textevent timeoffset="150" message="Fuel check: a gel, a banana or a bar. The last part of the ride will thank you."/>
+      <textevent timeoffset="285" message="15 s to go. Next: Under 2 min. Deep breath."/>
     </SteadyState>
     <IntervalsT Repeat="4" OnDuration="120" OffDuration="60" OnPower="0.95" OffPower="1.05">
-      <textevent timeoffset="0" message="Set 2/3 Under 2 min / over 1 min | cadence 90-95"/>
+      <textevent timeoffset="0" message="Set 2/3: UNDER 1/4: just below threshold | cadence 90-95"/>
+      <textevent timeoffset="60" message="Stay just below the line. Smooth."/>
+      <textevent timeoffset="120" message="Over the top - 60 s of courage."/>
+      <textevent timeoffset="180" message="UNDER 2/4. Settle just below threshold."/>
+      <textevent timeoffset="240" message="The under is your recovery. Yes, really."/>
+      <textevent timeoffset="300" message="OVER! Like closing a gap. Go."/>
+      <textevent timeoffset="360" message="UNDER 3/4. Settle just below threshold."/>
+      <textevent timeoffset="420" message="Calm breathing. Clear the legs while still working."/>
+      <textevent timeoffset="480" message="OVER! Up you go. One minute."/>
+      <textevent timeoffset="540" message="UNDER 4/4. Settle just below threshold."/>
+      <textevent timeoffset="600" message="Hold it steady. This is what makes you hard to drop."/>
+      <textevent timeoffset="660" message="Last OVER of the set. All the way to the end!"/>
     </IntervalsT>
     <SteadyState Duration="300" Power="0.55">
-      <textevent timeoffset="0" message="Set 2/3 Easy spin | cadence 85-95"/>
+      <textevent timeoffset="0" message="Set 2/3: Easy spin | cadence 85-95"/>
+      <textevent timeoffset="12" message="Great work. Spin easy and let the heart rate drop."/>
+      <textevent timeoffset="150" message="Check the fan. Cool rider = more watts."/>
+      <textevent timeoffset="285" message="15 s to go. Next: Under 2 min. Deep breath."/>
     </SteadyState>
     <IntervalsT Repeat="4" OnDuration="120" OffDuration="60" OnPower="0.95" OffPower="1.05">
-      <textevent timeoffset="0" message="Set 3/3 Under 2 min / over 1 min | cadence 90-95"/>
+      <textevent timeoffset="0" message="Set 3/3: UNDER 1/4: just below threshold | cadence 90-95"/>
+      <textevent timeoffset="60" message="Stay just below the line. Smooth."/>
+      <textevent timeoffset="120" message="OVER. Push now, recover in the under."/>
+      <textevent timeoffset="180" message="UNDER 2/4. Settle just below threshold."/>
+      <textevent timeoffset="240" message="The under is your recovery. Yes, really."/>
+      <textevent timeoffset="300" message="Over the top - 60 s of courage."/>
+      <textevent timeoffset="360" message="UNDER 3/4. Settle just below threshold."/>
+      <textevent timeoffset="420" message="Calm breathing. Clear the legs while still working."/>
+      <textevent timeoffset="480" message="OVER! Like closing a gap. Go."/>
+      <textevent timeoffset="540" message="UNDER 4/4. Settle just below threshold."/>
+      <textevent timeoffset="600" message="Hold it steady. This is what makes you hard to drop."/>
+      <textevent timeoffset="660" message="Last OVER of the set. All the way to the end!"/>
     </IntervalsT>
     <SteadyState Duration="300" Power="0.55">
-      <textevent timeoffset="0" message="Set 3/3 Easy spin | cadence 85-95"/>
+      <textevent timeoffset="0" message="Set 3/3: Easy spin | cadence 85-95"/>
+      <textevent timeoffset="12" message="All efforts done. That was a session to be proud of."/>
+      <textevent timeoffset="150" message="Practise race fuelling: eat and drink while holding the pace."/>
     </SteadyState>
-    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40"/>
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40">
+      <textevent timeoffset="0" message="Finished. You showed up and did the work - that is the whole secret."/>
+      <textevent timeoffset="90" message="Recovery starts now: carbohydrate + 20-30 g protein within the hour."/>
+      <textevent timeoffset="180" message="Tomorrow: Strength C: single-leg + core."/>
+      <textevent timeoffset="270" message="Mark it done in the Excel plan. See you next time."/>
+    </Cooldown>
   </workout>
 </workout_file>
